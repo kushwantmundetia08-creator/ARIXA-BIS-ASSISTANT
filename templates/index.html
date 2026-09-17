@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arixa — BIS AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #24272F;
+            --surface: #2E323C;
+            --surface-2: #383D48;
+            --border: rgba(255,255,255,0.10);
+            --border-strong: rgba(77,141,255,0.45);
+            --text: #EDEFF2;
+            --text-muted: #9CA3AF;
+            --accent: #4D8DFF;
+            --accent-2: #2F6FE8;
+            --accent-soft: rgba(77,141,255,0.16);
+            --accent-dark: #1A4FC4;
+            --gold: #4D8DFF;
+            --gold-soft: rgba(77,141,255,0.16);
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.22), 0 1px 3px rgba(0,0,0,0.16);
+            --shadow-md: 0 4px 14px rgba(0,0,0,0.26), 0 2px 6px rgba(77,141,255,0.1);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.3), 0 4px 10px rgba(77,141,255,0.12);
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(900px 500px at 12% -8%, rgba(77,141,255,0.10), transparent 60%),
+                radial-gradient(800px 480px at 95% 0%, rgba(77,141,255,0.08), transparent 55%),
+                radial-gradient(700px 560px at 50% 118%, rgba(47,111,232,0.10), transparent 60%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        .app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* ---------- Faint national emblem, top-right ---------- */
+        .emblem {
+            position: fixed;
+            top: 18px;
+            right: 26px;
+            width: 96px;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 1;
+            text-align: center;
+        }
+        .emblem svg { width: 64px; height: auto; display: block; margin: 0 auto; }
+        .emblem .motto { font-size: 9px; letter-spacing: 0.5px; color: var(--text-muted); margin-top: 4px; }
+
+        /* ---------- Faint flowing waves, bottom corners ---------- */
+        .waves { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .waves svg { position: absolute; opacity: 0.35; }
+        .waves .wave-left { bottom: -40px; left: -60px; width: 640px; }
+        .waves .wave-right { bottom: -60px; right: -80px; width: 720px; }
+
+        /* ---------- Top bar (floating glass card) ---------- */
+        .topbar-wrap { padding: 16px 20px 0; flex-shrink: 0; position: relative; z-index: 5; }
+        .topbar {
+            display: flex;
+            align-items: center;
+            padding: 13px 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(46,50,60,0.65);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #fff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm), 0 0 8px rgba(77,141,255,0.2);
+            overflow: hidden;
+        }
+        .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+        .brand-text strong { font-size: 14.5px; font-weight: 600; color: var(--text); }
+        .brand-text span { font-size: 12px; color: var(--text-muted); }
+
+        /* ---------- Chat area ---------- */
+        .chat-area { flex: 1; overflow-y: auto; position: relative; z-index: 2; }
+        .chat-scroll { max-width: 720px; margin: 0 auto; padding: 32px 20px 20px; }
+
+        /* ---------- Intro / empty state ---------- */
+        .intro { padding: 64px 8px 22px; text-align: center; }
+        .intro-logo { width: 92px; height: 92px; margin: 0 auto 22px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: var(--shadow-lg); }
+        .intro-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .intro h1 { font-size: 30px; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.5px; color: var(--text); }
+        .intro h1 .hl { color: var(--accent); }
+        .intro p { font-size: 14.5px; color: var(--text-muted); max-width: 460px; margin: 0 auto 26px; line-height: 1.7; }
+        .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+        .suggestion-btn {
+            border: 1px solid var(--border);
+            background: rgba(46,50,60,0.6);
+            color: var(--text);
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+        }
+        .suggestion-btn:hover {
+            border-color: var(--border-strong);
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ---------- Messages ---------- */
+        .msg { display: flex; margin-bottom: 18px; }
+        .msg-user { justify-content: flex-end; }
+        .msg-user .bubble {
+            background: linear-gradient(135deg, var(--accent-2), var(--accent));
+            color: white;
+            padding: 10px 15px;
+            border-radius: 16px 16px 4px 16px;
+            font-size: 14.5px;
+            max-width: 78%;
+            line-height: 1.5;
+            box-shadow: var(--shadow-md);
+        }
+        .msg-assistant { align-items: flex-start; gap: 10px; }
+        .msg-assistant .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #fff;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .msg-assistant .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .msg-content { flex: 1; min-width: 0; }
+        .msg-text { font-size: 14.5px; line-height: 1.65; color: var(--text); }
+        .msg-text p { margin: 0 0 8px; }
+        .msg-text p:last-child { margin-bottom: 0; }
+        .msg-text ul { margin: 4px 0 10px; padding-left: 20px; }
+        .msg-text li { margin-bottom: 4px; }
+        .msg-text strong { font-weight: 600; }
+
+        /* ---------- BIS badge (compact, generic — not the trademark) ---------- */
+        .bis-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 6px 12px 6px 6px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+        }
+        .bis-tag .dot {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white;
+            font-size: 9px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .bis-tag .label { font-size: 12px; color: var(--text-muted); }
+
+        /* ---------- Flowchart diagram card ---------- */
+        .diagram-card {
+            margin-top: 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--surface);
+            padding: 16px 14px 14px;
+            box-shadow: var(--shadow-md);
+        }
+        .diagram-card .heading {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding-left: 2px;
+        }
+        .flow-svg { width: 100%; height: auto; display: block; }
+        .flow-node-rect {
+            fill: var(--surface);
+            stroke: var(--border);
+            stroke-width: 1.5;
+            filter: drop-shadow(0 1px 2px rgba(16,24,40,0.05));
+        }
+        .flow-num-circle { fill: var(--accent); }
+        .flow-num-text {
+            fill: white;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .flow-box-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            line-height: 1.35;
+            color: var(--text);
+            padding: 2px 6px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .flow-arrow {
+            stroke: var(--accent);
+            stroke-width: 2;
+            opacity: 0;
+            animation: arrowAppear 0.25s ease-out forwards;
+        }
+        .flow-node-group {
+            opacity: 0;
+            animation: nodeAppear 0.4s ease-out forwards;
+        }
+        @keyframes nodeAppear {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes arrowAppear {
+            from { opacity: 0; }
+            to { opacity: 0.7; }
+        }
+
+        /* ---------- Thinking indicator: a small bird gently flying ---------- */
+        .thinking { display: flex; align-items: center; gap: 8px; padding: 6px 0; height: 22px; }
+        .thinking-bird {
+            width: 20px; height: 20px;
+            animation: birdBob 0.9s ease-in-out infinite;
+            transform-origin: center;
+        }
+        .thinking-bird .wing {
+            transform-origin: 10px 10px;
+            animation: wingFlap 0.45s ease-in-out infinite;
+        }
+        .thinking-bird .wing-left { animation-delay: 0s; }
+        .thinking-bird .wing-right { animation-delay: 0.05s; }
+        .thinking-bird.fire-bird {
+            filter: drop-shadow(0 0 4px rgba(77,141,255,0.95)) drop-shadow(0 0 9px rgba(143,187,255,0.7));
+            animation: birdBob 0.9s ease-in-out infinite, fireFlicker 0.5s ease-in-out infinite;
+        }
+        @keyframes birdBob {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-4px) translateX(2px); }
+        }
+        @keyframes wingFlap {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.45); }
+        }
+        @keyframes fireFlicker {
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(77,141,255,0.95)) drop-shadow(0 0 9px rgba(143,187,255,0.7)); }
+            50% { filter: drop-shadow(0 0 7px rgba(77,141,255,1)) drop-shadow(0 0 14px rgba(143,187,255,0.85)); }
+        }
+        .thinking-label { font-size: 12.5px; color: var(--text-muted); }
+
+        /* ---------- Thin ambient light along the screen border (Copilot-style), active while AI is thinking ---------- */
+        @property --glow-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+        .screen-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.32;
+            transition: opacity 0.6s ease;
+        }
+        .screen-glow.active { opacity: 1; }
+        /* Soft corner blooms — sit under the rotating ring so the four
+           screen corners read brighter, Copilot-style, even at rest */
+        .screen-glow .corner {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.45;
+        }
+        .screen-glow .corner-tl { top: -160px; left: -160px; background: radial-gradient(circle, rgba(77,141,255,0.55), transparent 70%); }
+        .screen-glow .corner-tr { top: -160px; right: -160px; background: radial-gradient(circle, rgba(77,141,255,0.48), transparent 70%); }
+        .screen-glow .corner-bl { bottom: -160px; left: -160px; background: radial-gradient(circle, rgba(47,111,232,0.44), transparent 70%); }
+        .screen-glow .corner-br { bottom: -160px; right: -160px; background: radial-gradient(circle, rgba(77,141,255,0.48), transparent 70%); }
+        .screen-glow.active .corner { opacity: 0.85; }
+        .screen-glow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 1.5px;
+            background: conic-gradient(from var(--glow-angle), #1A4FC4, #4D8DFF, #8FBBFF, #4D8DFF, #1A4FC4);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: glowRotate 7s linear infinite;
+        }
+        .screen-glow::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 2px;
+            background: conic-gradient(from var(--glow-angle), #1A4FC4, #4D8DFF, #8FBBFF, #4D8DFF, #1A4FC4);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            filter: blur(9px);
+            opacity: 0.8;
+            animation: glowRotate 7s linear infinite;
+        }
+        @keyframes glowRotate {
+            to { --glow-angle: 360deg; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .screen-glow::before, .screen-glow::after { animation: none !important; }
+        }
+
+        /* ---------- Ambient glow around the search bar itself (Copilot-style) ---------- */
+        .composer-glow {
+            position: relative;
+        }
+        .composer-glow::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 30px;
+            padding: 1.5px;
+            background: conic-gradient(from var(--glow-angle), #1A4FC4, #4D8DFF, #8FBBFF, #4D8DFF, #1A4FC4);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.42;
+            animation: glowRotate 7s linear infinite;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .composer-glow::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 30px;
+            background:
+                radial-gradient(60px 60px at 0% 0%, rgba(77,141,255,0.45), transparent 70%),
+                radial-gradient(60px 60px at 100% 0%, rgba(77,141,255,0.4), transparent 70%),
+                radial-gradient(60px 60px at 0% 100%, rgba(47,111,232,0.36), transparent 70%),
+                radial-gradient(60px 60px at 100% 100%, rgba(77,141,255,0.4), transparent 70%);
+            filter: blur(10px);
+            opacity: 0.48;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .composer-glow:focus-within::before,
+        .composer-glow:focus-within::after { opacity: 0.9; }
+        .composer-glow.thinking::before,
+        .composer-glow.thinking::after { opacity: 1; }
+        @media (prefers-reduced-motion: reduce) {
+            .composer-glow::before { animation: none !important; }
+        }
+
+        /* ---------- Composer ---------- */
+        .composer-wrap {
+            flex-shrink: 0;
+            background: transparent;
+            padding: 10px 20px 22px;
+            position: relative;
+            z-index: 5;
+        }
+        .composer {
+            max-width: 760px; margin: 0 auto;
+            display: flex; align-items: center; gap: 10px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 8px 8px 8px 20px;
+            background: rgba(46,50,60,0.7);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            box-shadow: var(--shadow-md);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .composer:focus-within { box-shadow: var(--shadow-lg); }
+        .composer-sparkle { display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); opacity: 0.85; }
+        .composer-sparkle svg { width: 17px; height: 17px; }
+        .composer input[type="text"] {
+            flex: 1; border: none; background: transparent; outline: none;
+            font-size: 14.5px; font-family: inherit; color: var(--text); padding: 10px 0;
+        }
+        .composer input[type="text"]::placeholder { color: #5A6B8C; }
+        .send-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(77,141,255,0.3);
+            transition: box-shadow 0.15s ease, transform 0.1s ease;
+        }
+        .send-btn:hover { box-shadow: 0 3px 12px rgba(77,141,255,0.4); transform: translateY(-1px); }
+        .send-btn:active { transform: scale(0.92); }
+        .send-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
+        .send-btn svg { width: 17px; height: 17px; }
+
+        .composer-meta { max-width: 760px; margin: 10px auto 0; padding: 0 6px; display: flex; justify-content: space-between; align-items: center; }
+        .composer-meta .hint { font-size: 11.5px; color: var(--text-muted); }
+        .clear-link { border: none; background: none; color: var(--text-muted); font-size: 11.5px; font-family: inherit; cursor: pointer; padding: 2px 4px; display: inline-flex; align-items: center; gap: 5px; transition: color 0.15s ease; }
+        .clear-link svg { width: 12px; height: 12px; }
+        .clear-link:hover { color: var(--accent); }
+
+        /* ---------- Motion ---------- */
+        @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .msg { animation: msgIn 0.35s ease-out both; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .msg, .thinking-bird, .thinking-bird .wing, .flow-node-group, .flow-arrow { animation: none !important; opacity: 1 !important; }
+            .thinking-bird.fire-bird { filter: drop-shadow(0 0 5px rgba(77,141,255,0.85)) !important; }
+        }
+
+        @media (max-width: 560px) {
+            .msg-user .bubble { max-width: 88%; }
+            .chat-scroll { padding: 20px 14px 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen-glow" id="screenGlow">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+    </div>
+
+    <div class="waves" aria-hidden="true">
+        <svg class="wave-left" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 260 C 120 180, 200 200, 300 140 C 400 80, 480 120, 640 20" stroke="#4D8DFF" stroke-width="1.5" fill="none"/>
+            <path d="M0 220 C 130 150, 210 170, 320 110 C 420 60, 500 90, 640 -10" stroke="#4D8DFF" stroke-width="1" fill="none" opacity="0.6"/>
+        </svg>
+        <svg class="wave-right" viewBox="0 0 720 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M720 260 C 600 180, 520 200, 420 140 C 320 80, 240 120, 0 30" stroke="#4D8DFF" stroke-width="1.5" fill="none"/>
+            <path d="M720 210 C 590 145, 510 165, 400 105 C 300 55, 220 85, 0 -5" stroke="#4D8DFF" stroke-width="1" fill="none" opacity="0.6"/>
+        </svg>
+    </div>
+
+    <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#8FBBFF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                <circle cx="50" cy="34" r="26"/>
+                <circle cx="50" cy="34" r="3"/>
+                <g stroke-width="1.1">
+                    <line x1="50" y1="8" x2="50" y2="14"/>
+                    <line x1="76" y1="34" x2="70" y2="34"/>
+                    <line x1="50" y1="60" x2="50" y2="54"/>
+                    <line x1="24" y1="34" x2="30" y2="34"/>
+                    <line x1="68.4" y1="15.6" x2="64" y2="20"/>
+                    <line x1="68.4" y1="52.4" x2="64" y2="48"/>
+                    <line x1="31.6" y1="52.4" x2="36" y2="48"/>
+                    <line x1="31.6" y1="15.6" x2="36" y2="20"/>
+                </g>
+                <path d="M35 60 Q50 72 65 60"/>
+                <path d="M30 68 Q50 82 70 68 L74 76 Q50 92 26 76 Z"/>
+                <path d="M20 82 Q50 98 80 82 L80 90 Q50 106 20 90 Z"/>
+            </g>
+        </svg>
+        <div class="motto">सत्यमेव जयते</div>
+    </div>
+
+    <div class="app">
+        <div class="topbar-wrap">
+            <header class="topbar">
+                <div class="brand">
+                    <div class="brand-mark">
+                        <img src="{{ url_for('static', filename='arixa_logo.png') }}" alt="Arixa Logo">
+                    </div>
+                    <div class="brand-text">
+                        <strong>Arixa</strong>
+                        <span>BIS Standards Assistant · SIH 26107</span>
+                    </div>
+                </div>
+            </header>
+        </div>
+
+        <main class="chat-area">
+            <div class="chat-scroll" id="entries">
+                {% if not chat_history %}
+                <div class="intro" id="intro-block">
+                    <div class="intro-logo"><img src="{{ url_for('static', filename='arixa_logo.png') }}" alt="Arixa Logo"></div>
+                    <h1>Ask about any product's <span class="hl">BIS standard</span></h1>
+                    <p>Get the applicable Indian Standard, certification scheme, licensing steps, and testing requirements for any product.</p>
+                    <div class="suggestions">
+                        <button class="suggestion-btn" data-example="laptop">laptop</button>
+                        <button class="suggestion-btn" data-example="cement">cement</button>
+                        <button class="suggestion-btn" data-example="helmet">helmet</button>
+                        <button class="suggestion-btn" data-example="consumer complaint kaise kare">consumer complaint kaise kare</button>
+                        <button class="suggestion-btn" data-example="BIS kya hai">BIS kya hai</button>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% for turn in chat_history %}
+                <div class="msg msg-user"><div class="bubble">{{ turn.query }}</div></div>
+                <div class="msg msg-assistant">
+                    <div class="avatar"><img src="{{ url_for('static', filename='arixa_logo.png') }}" alt="Arixa"></div>
+                    <div class="msg-content">
+                        <div class="msg-text" data-answer='{{ turn.answer | tojson }}'></div>
+
+                        {% if turn.show_logo %}
+                        <div class="bis-tag">
+                            <span class="dot">BIS</span>
+                            <span class="label">Bureau of Indian Standards</span>
+                        </div>
+                        {% endif %}
+
+                        {% if turn.diagram and turn.diagram.steps %}
+                        <div class="diagram-mount" data-diagram='{{ turn.diagram | tojson }}'></div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </main>
+
+        <div class="composer-wrap">
+            <form class="composer composer-glow" id="ask-form" method="POST" action="/">
+                <span class="composer-sparkle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2 L13.8 9.2 L21 11 L13.8 12.8 L12 20 L10.2 12.8 L3 11 L10.2 9.2 Z"/>
+                    </svg>
+                </span>
+                <input type="text" name="query" id="query-input" placeholder="Ask about a product, standard, or BIS process..." autofocus autocomplete="off">
+                <button type="submit" class="send-btn" id="ask-button" aria-label="Send">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="19" x2="12" y2="5"></line>
+                        <polyline points="5 12 12 5 19 12"></polyline>
+                    </svg>
+                </button>
+            </form>
+            <div class="composer-meta">
+                <span class="hint">Team Arixa · Smart India Hackathon 2026</span>
+                <button class="clear-link" id="clear-form-btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                    </svg>
+                    Clear conversation
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var entries = document.getElementById('entries');
+            var chatArea = document.querySelector('.chat-area');
+            var askForm = document.getElementById('ask-form');
+            var clearBtn = document.getElementById('clear-form-btn');
+            var input = document.getElementById('query-input');
+            var askButton = document.getElementById('ask-button');
+
+            var suggestionsMarkup =
+                '<div class="intro" id="intro-block">' +
+                '<div class="intro-logo"><img src="/static/arixa_logo.png" alt="Arixa Logo"></div>' +
+                '<h1>Ask about any product\'s <span class="hl">BIS standard</span></h1>' +
+                '<p>Get the applicable Indian Standard, certification scheme, licensing steps, and testing requirements for any product.</p>' +
+                '<div class="suggestions">' +
+                '<button class="suggestion-btn" data-example="laptop">laptop</button>' +
+                '<button class="suggestion-btn" data-example="cement">cement</button>' +
+                '<button class="suggestion-btn" data-example="helmet">helmet</button>' +
+                '<button class="suggestion-btn" data-example="consumer complaint kaise kare">consumer complaint kaise kare</button>' +
+                '<button class="suggestion-btn" data-example="BIS kya hai">BIS kya hai</button>' +
+                '</div></div>';
+
+            function scrollToBottom() { chatArea.scrollTop = chatArea.scrollHeight; }
+
+            function wireSuggestionButtons() {
+                document.querySelectorAll('.suggestion-btn[data-example]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        input.value = btn.getAttribute('data-example');
+                        input.focus();
+                    });
+                });
+            }
+
+            function clearIntro() {
+                var intro = document.getElementById('intro-block');
+                if (intro) intro.remove();
+            }
+
+            function escapeHtml(str) {
+                var div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            // Turns light markdown (from the AI's replies) into safe HTML:
+            // **bold**, "- " bullet lines become a list, everything else
+            // becomes paragraphs. Escapes first so nothing unsafe can slip
+            // through via innerHTML.
+            function renderMarkdownLite(text) {
+                var escaped = escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                var lines = escaped.split('\n');
+                var html = '';
+                var inList = false;
+                lines.forEach(function (line) {
+                    var trimmed = line.trim();
+                    var isBullet = trimmed.indexOf('- ') === 0;
+                    if (isBullet) {
+                        if (!inList) { html += '<ul>'; inList = true; }
+                        html += '<li>' + trimmed.slice(2) + '</li>';
+                    } else {
+                        if (inList) { html += '</ul>'; inList = false; }
+                        if (trimmed !== '') html += '<p>' + trimmed + '</p>';
+                    }
+                });
+                if (inList) html += '</ul>';
+                return html;
+            }
+
+            // Builds a real SVG flowchart: rounded boxes connected by arrows,
+            // with a numbered badge on each box and a staggered draw-in
+            // animation, instead of a plain text list.
+            function buildFlowchartSVG(diagram) {
+                var steps = diagram.steps;
+                var VBOX_W = 440, NODE_W = 380, NODE_H = 58, GAP = 32, PAD = 12;
+                var NODE_X = (VBOX_W - NODE_W) / 2;
+                var totalH = steps.length * NODE_H + (steps.length - 1) * GAP + PAD * 2;
+
+                var defs =
+                    '<defs><marker id="flowArrowhead" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">' +
+                    '<path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"></path></marker></defs>';
+
+                var nodesHtml = '';
+                var arrowsHtml = '';
+                var y = PAD;
+
+                steps.forEach(function (step, i) {
+                    var delay = (i * 0.16).toFixed(2);
+                    nodesHtml +=
+                        '<g class="flow-node-group" style="animation-delay:' + delay + 's">' +
+                        '<rect class="flow-node-rect" x="' + NODE_X + '" y="' + y + '" width="' + NODE_W + '" height="' + NODE_H + '" rx="10"></rect>' +
+                        '<circle class="flow-num-circle" cx="' + (NODE_X + 17) + '" cy="' + (y + 17) + '" r="10"></circle>' +
+                        '<text class="flow-num-text" x="' + (NODE_X + 17) + '" y="' + (y + 17) + '" dominant-baseline="middle" text-anchor="middle">' + (i + 1) + '</text>' +
+                        '<foreignObject x="' + (NODE_X + 6) + '" y="' + y + '" width="' + (NODE_W - 12) + '" height="' + NODE_H + '">' +
+                        '<div xmlns="http://www.w3.org/1999/xhtml" class="flow-box-content">' + escapeHtml(step) + '</div>' +
+                        '</foreignObject>' +
+                        '</g>';
+
+                    if (i < steps.length - 1) {
+                        var y1 = y + NODE_H;
+                        var y2 = y + NODE_H + GAP;
+                        var arrowDelay = (i * 0.16 + 0.12).toFixed(2);
+                        arrowsHtml +=
+                            '<line class="flow-arrow" style="animation-delay:' + arrowDelay + 's" ' +
+                            'x1="' + (VBOX_W / 2) + '" y1="' + y1 + '" x2="' + (VBOX_W / 2) + '" y2="' + (y2 - 5) + '" ' +
+                            'marker-end="url(#flowArrowhead)"></line>';
+                        y = y2;
+                    }
+                });
+
+                return (
+                    '<svg class="flow-svg" viewBox="0 0 ' + VBOX_W + ' ' + totalH + '" xmlns="http://www.w3.org/2000/svg">' +
+                    defs + arrowsHtml + nodesHtml + '</svg>'
+                );
+            }
+
+            function buildDiagramCard(diagram) {
+                if (!diagram || !diagram.steps || !diagram.steps.length) return null;
+                var card = document.createElement('div');
+                card.className = 'diagram-card';
+                var heading = document.createElement('div');
+                heading.className = 'heading';
+                heading.textContent = diagram.title || '';
+                card.appendChild(heading);
+                var wrap = document.createElement('div');
+                wrap.innerHTML = buildFlowchartSVG(diagram);
+                card.appendChild(wrap.firstChild);
+                return card;
+            }
+
+            // Hydrate diagrams that were rendered server-side (page load /
+            // refresh) — Jinja only outputs the raw step data; the actual
+            // SVG is built here so there's one diagram renderer, not two.
+            function hydrateServerDiagrams() {
+                document.querySelectorAll('.diagram-mount[data-diagram]').forEach(function (mount) {
+                    try {
+                        var diagram = JSON.parse(mount.getAttribute('data-diagram'));
+                        var card = buildDiagramCard(diagram);
+                        if (card) mount.replaceWith(card);
+                    } catch (e) { /* skip a malformed entry rather than break the page */ }
+                });
+            }
+
+            function hydrateServerAnswers() {
+                document.querySelectorAll('.msg-text[data-answer]').forEach(function (el) {
+                    try {
+                        var answer = JSON.parse(el.getAttribute('data-answer'));
+                        el.innerHTML = renderMarkdownLite(answer);
+                    } catch (e) { /* leave blank rather than break the page */ }
+                });
+            }
+
+            var BIRD_AVATAR_SVG = '<img src="/static/arixa_logo.png" alt="Arixa">';
+
+            var THINKING_BIRD_SVG = '<svg class="thinking-bird fire-bird" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                '<defs><linearGradient id="fireGrad" x1="0" y1="0" x2="20" y2="20" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#8FBBFF"/><stop offset="45%" stop-color="#4D8DFF"/><stop offset="100%" stop-color="#1A4FC4"/>' +
+                '</linearGradient></defs>' +
+                '<g class="wing wing-left"><path d="M10 10C7 6 3 5 0 5.5C3 8 5.5 9 7 10" stroke="url(#fireGrad)" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>' +
+                '<g class="wing wing-right"><path d="M10 10C13 6 17 5 20 5.5C17 8 14.5 9 13 10" stroke="url(#fireGrad)" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>' +
+                '<circle cx="10" cy="10" r="1.6" fill="#4D8DFF"/></svg>';
+
+            var screenGlow = document.getElementById('screenGlow');
+
+            function addQueryBubble(query) {
+                clearIntro();
+                var msg = document.createElement('div');
+                msg.className = 'msg msg-user';
+                msg.innerHTML = '<div class="bubble"></div>';
+                msg.querySelector('.bubble').textContent = query;
+                entries.appendChild(msg);
+                scrollToBottom();
+            }
+
+            function addAnswerBlock(answer, diagram, showLogo) {
+                var msg = document.createElement('div');
+                msg.className = 'msg msg-assistant';
+                msg.innerHTML = '<div class="avatar">' + BIRD_AVATAR_SVG + '</div><div class="msg-content"><div class="msg-text"></div></div>';
+                msg.querySelector('.msg-text').innerHTML = renderMarkdownLite(answer);
+                var content = msg.querySelector('.msg-content');
+
+                if (showLogo) {
+                    var tag = document.createElement('div');
+                    tag.className = 'bis-tag';
+                    tag.innerHTML = '<span class="dot">BIS</span><span class="label">Bureau of Indian Standards</span>';
+                    content.appendChild(tag);
+                }
+
+                var card = buildDiagramCard(diagram);
+                if (card) content.appendChild(card);
+
+                entries.appendChild(msg);
+                scrollToBottom();
+            }
+
+            function addThinking() {
+                var msg = document.createElement('div');
+                msg.className = 'msg msg-assistant';
+                msg.id = 'thinking-indicator';
+                msg.innerHTML = '<div class="avatar">' + BIRD_AVATAR_SVG + '</div><div class="msg-content"><div class="thinking">' + THINKING_BIRD_SVG + '<span class="thinking-label">Thinking...</span></div></div>';
+                entries.appendChild(msg);
+                if (screenGlow) screenGlow.classList.add('active');
+                if (askForm) askForm.classList.add('thinking');
+                scrollToBottom();
+                return msg;
+            }
+
+            function removeThinking(el) {
+                if (el) el.remove();
+                if (screenGlow) screenGlow.classList.remove('active');
+                if (askForm) askForm.classList.remove('thinking');
+            }
+
+            askForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var query = input.value.trim();
+                if (!query) return;
+
+                addQueryBubble(query);
+                input.value = '';
+                askButton.disabled = true;
+                var thinkingEl = addThinking();
+
+                fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                })
+                    .then(function (res) { return res.json(); })
+                    .then(function (data) {
+                        removeThinking(thinkingEl);
+                        if (data.error) {
+                            addAnswerBlock('Kuch gadbad hui, dubara try karo.', null, false);
+                            return;
+                        }
+                        addAnswerBlock(data.answer, data.diagram, data.show_logo);
+                    })
+                    .catch(function () {
+                        removeThinking(thinkingEl);
+                        addAnswerBlock('Server se connect nahi ho paaya. Terminal check karo.', null, false);
+                    })
+                    .finally(function () {
+                        askButton.disabled = false;
+                        input.focus();
+                    });
+            });
+
+            clearBtn.addEventListener('click', function () {
+                fetch('/clear', {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'fetch' }
+                }).then(function () {
+                    entries.innerHTML = suggestionsMarkup;
+                    wireSuggestionButtons();
+                });
+            });
+
+            wireSuggestionButtons();
+            hydrateServerDiagrams();
+            hydrateServerAnswers();
+            scrollToBottom();
+        })();
+    </script>
+</body>
+</html>

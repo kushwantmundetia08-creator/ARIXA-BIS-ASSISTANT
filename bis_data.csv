@@ -1,0 +1,101 @@
+Product,Standard No.,Scheme,Testing,Description
+Laptop / Notebook / Tablet,IS 13252 (Part 1),CRS (Scheme-II),"Electrical safety, insulation resistance, thermal & battery safety tests",Portable personal computing devices
+"LED Television (above 32"")",IS 616,CRS (Scheme-II),"Electrical safety, radiation, thermal tests",Flat-panel display for home entertainment
+Mobile Phone Handset,IS 13252 (Part 1),CRS (Scheme-II),"Battery safety, SAR, electrical safety tests",Smartphones and feature phones sold in India
+Self-Ballasted LED Lamps,IS 16102 (Part 1),CRS (Scheme-II),"Photometric, thermal, endurance tests",Energy-efficient LED bulbs for lighting
+Power Bank,IS 16046,CRS (Scheme-II),"Charge-discharge cycling, short-circuit tests",Portable battery pack for charging devices
+Power Adapter / Charger,IS 13252 (Part 1),CRS (Scheme-II),"Insulation, leakage current, thermal tests",AC-DC adapter for electronic devices
+Printer,IS 13252 (Part 1),CRS (Scheme-II),"Electrical safety, EMI/EMC tests",Inkjet/laser printer for home & office use
+Scanner,IS 13252 (Part 1),CRS (Scheme-II),Electrical safety tests,Document/image scanning device
+Set Top Box,IS 13252 (Part 1),CRS (Scheme-II),"Electrical safety, signal quality tests",Device for receiving digital TV signals
+Wireless Keyboard / Mouse,IS 13252 (Part 1),CRS (Scheme-II),"RF emission, electrical safety tests",Wireless input peripheral for computers
+CCTV Camera,IS 13252 (Part 1),CRS (Scheme-II),"Electrical safety, ingress protection tests",Surveillance camera for security monitoring
+UPS / Inverter,IS 16046 / IS 13252,CRS (Scheme-II),"Battery, load, electrical safety tests",Backup power device for electronics
+Smart Watch,IS 616 / IS 13252,CRS (Scheme-II),"Battery safety, radiation tests",Wearable computing/communication device
+Bluetooth Speaker,IS 616,CRS (Scheme-II),"Acoustic, electrical safety tests",Wireless audio playback device
+Wireless Headphones / Earphones,IS 616,CRS (Scheme-II),"Audio performance, SAR, safety tests",Personal wireless audio listening device
+Microwave Oven,IS 302 (Part 2/Sec 25):1994,CRS (Scheme-II),"Leakage radiation, thermal tests",Domestic appliance for microwave cooking
+Induction Cooktop,IS 302 (Part 2/Sec 6):2009,CRS (Scheme-II),"Electrical safety, EMI tests",Electromagnetic cooking surface appliance
+Rice Cooker,IS 302 (Part 2/Sec 15):2009,CRS (Scheme-II),"Thermal, electrical safety tests",Automatic rice-cooking kitchen appliance
+Electric Iron,IS 302 (Part 2/Sec 3):2007,ISI (Scheme-I),"Earth continuity, electric strength, thermal tests",Household clothes-pressing appliance
+LED Street Light,IS 10322 (Part 5/Sec 3),CRS (Scheme-II),"Photometric, IP rating tests",Outdoor road/street lighting fixture
+Solar PV Module (Crystalline Si),IS 14286 / IEC 61215,CRS (Scheme-II),"Performance, durability tests",Solar panel for power generation
+Digital Camera,IS 616,CRS (Scheme-II),Electrical safety tests,Consumer photography device
+External Hard Drive,IS 13252 (Part 1),CRS (Scheme-II),Electrical safety tests,Portable data storage device
+Lithium-ion Battery (IT/CE use),IS 16046 (Part 2),CRS (Scheme-II),"Charge-discharge, short-circuit tests",Rechargeable battery for electronic devices
+Smart Card Reader / POS Terminal,IS 13252 (Part 1),CRS (Scheme-II),Electrical safety tests,Payment/identification card reading device
+Ordinary Portland Cement,IS 269,ISI (Scheme-I),"Compressive strength, setting time, fineness tests",General-purpose Portland cement for construction
+Portland Pozzolana Cement,IS 1489 (Part 1),ISI (Scheme-I),"Compressive strength, soundness tests",Blended cement with pozzolanic material
+Portland Slag Cement,IS 455,ISI (Scheme-I),"Compressive strength, chemical composition tests",Cement blended with blast-furnace slag
+Rapid Hardening Cement,IS 8041,ISI (Scheme-I),"Setting time, strength tests",Fast-setting cement for quick construction
+TMT Steel Bars (Fe500/Fe500D),IS 1786,ISI (Scheme-I),"Tensile strength, bend/re-bend tests",Reinforcement bars for concrete structures
+Structural Steel Sections,IS 2062,ISI (Scheme-I),"Chemical composition, tensile tests",Hot-rolled steel for structural construction
+Cold Twisted Deformed Bars,IS 1786,ISI (Scheme-I),"Tensile, elongation tests",Reinforcement bars for concrete
+GI Pipes (Galvanized Iron),IS 1239 (Part 1),ISI (Scheme-I),"Zinc coating, hydraulic tests",Steel pipes for plumbing/water supply
+Cement Concrete Blocks,IS 2185 (Part 1),ISI (Scheme-I),"Compressive strength, water absorption tests",Precast concrete masonry blocks
+Autoclaved Aerated Concrete Blocks,IS 2185 (Part 3),ISI (Scheme-I),"Density, compressive strength tests",Lightweight construction blocks
+LPG Cylinder,IS 3196 (Part 1),ISI (Scheme-I),"Hydraulic pressure, leak tests",Steel cylinder for LPG storage & transport
+LPG Pressure Regulator,IS 9798,ISI (Scheme-I),"Pressure, leak tests",Domestic gas flow control device
+LPG Rubber Hose,IS 9573,ISI (Scheme-I),"Burst pressure, ageing tests",Flexible tubing connecting cylinder to stove
+LPG Cylinder Valve,IS 8737,ISI (Scheme-I),"Leak, durability tests",Safety valve fitted on LPG cylinders
+Domestic LPG Gas Stove,IS 4246,ISI (Scheme-I),"Thermal efficiency, safety tests",Household cooking stove using LPG
+PVC Insulated Wires & Cables,IS 694,ISI (Scheme-I),"Insulation resistance, voltage tests",Household electrical wiring cables
+Electrical Switches,IS 3854,ISI (Scheme-I),"Endurance, temperature-rise tests",Domestic electrical switches
+Plugs and Sockets,IS 1293,ISI (Scheme-I),"Insulation, mechanical strength tests",Electrical plug-socket connectors
+Miniature Circuit Breaker (MCB),IS 8828,ISI (Scheme-I),"Short-circuit, thermal tests",Overcurrent protection device
+Electric Motors,IS 12615,ISI (Scheme-I),"Efficiency, insulation tests",Rotating machines for industrial/domestic use
+Distribution Transformers,IS 1180,ISI (Scheme-I),"Insulation, load tests",Transformers for electricity distribution
+Ceiling Fans,IS 374,ISI (Scheme-I),"Air delivery, power consumption tests",Domestic ceiling-mounted cooling fan
+Electric Water Heater (Geyser),IS 2082,ISI (Scheme-I),"Thermal, pressure safety tests",Appliance for heating water domestically
+Room Air Conditioner,IS 1391 (Part 1),ISI (Scheme-I),"Cooling capacity, energy efficiency tests",Domestic space-cooling appliance
+Domestic Refrigerator,IS 1476 (Part 1),ISI (Scheme-I),"Energy consumption, temperature tests",Household food-storage cooling appliance
+Electric Immersion Water Heater,IS 4159,ISI (Scheme-I),"Thermal, leakage current tests",Portable water-heating element
+Power Capacitors,IS 13340,ISI (Scheme-I),"Dielectric, capacitance tests",Electrical energy-storage component
+Electrical Insulation Tape,IS 7809,ISI (Scheme-I),Dielectric strength tests,Insulating tape for electrical wiring
+Fluorescent Tube Lamps,IS 2418,ISI (Scheme-I),"Photometric, lumen output tests",Tube-type lighting fixture
+Electric Kettle,IS 367:1993,ISI (Scheme-I),"Boiling time, thermal efficiency, electrical safety tests",Appliance for boiling water
+Protective Helmets (2-wheeler riders),IS 4151,ISI (Scheme-I),"Impact absorption, penetration tests",Safety headgear for motorcycle/scooter riders
+Automobile Tyres (Passenger car),IS 15633,ISI (Scheme-I),"Endurance, load, speed tests",Rubber tyres for passenger vehicles
+Seat Belts (Motor Vehicle),IS 15140,ISI (Scheme-I),"Tensile strength, webbing tests",Occupant restraint safety device
+Automotive Wheel Rims,IS 16192 (Part 2/3) / IS 9438,ISI (Scheme-I),"Fatigue, impact tests",Wheel rims for automobiles
+Rear-View Mirrors (Automotive),IS 14210:1994,ISI (Scheme-I),"Reflectivity, field-of-view tests",Vehicle mirror for driver visibility
+Vehicle Safety Glass (Road Transport),IS 2553 (Part 2):2019,ISI (Scheme-I),"Light transmittance, impact, fragmentation tests",Windscreen and window glass for vehicles
+Automotive Brake Fluid,IS 8654:2001,ISI (Scheme-I),"Boiling point, viscosity tests",Hydraulic fluid for vehicle braking systems
+Child Restraint System (Car Seat),IS 18713:2024,ISI (Scheme-I),"Crash, restraint tests",Safety seat for child passengers
+Packaged Drinking Water,IS 14543,ISI (Scheme-I),"Microbiological, chemical tests",Bottled water for drinking purposes
+Packaged Natural Mineral Water,IS 13428,ISI (Scheme-I),"Mineral content, purity tests",Natural mineral water bottled for sale
+Edible Refined Vegetable Oil,IS 15864,ISI (Scheme-I),"Purity, adulteration tests",Cooking oil for household consumption
+Infant Milk Food,IS 1547,ISI (Scheme-I),Nutritional composition tests,Formula food for infants
+Milk Powder,IS 1165,ISI (Scheme-I),"Fat content, moisture tests",Dehydrated milk product
+Common Salt (Iodised),IS 253,ISI (Scheme-I),"Iodine content, purity tests",Table salt fortified with iodine
+Biscuits,IS 1011,ISI (Scheme-I),"Composition, hygiene tests",Baked wheat-flour confectionery product
+Ghee (Clarified Butter),IS 3507,ISI (Scheme-I),"Fat purity, adulteration tests",Clarified milk-fat cooking product
+Wheat Atta (Flour),IS 1155,ISI (Scheme-I),"Moisture, gluten content tests",Milled wheat flour for household use
+Black Tea,IS 3959,ISI (Scheme-I),"Moisture, quality tests",Processed tea leaves for beverages
+Toys (for children below 14 yrs),IS 9873 (Part 1),ISI (Scheme-I),"Mechanical, chemical, flammability tests",Safety-tested toys for children
+Electric Toys,IS 15644:2006,ISI (Scheme-I),Electrical safety tests,Battery/electric-operated children's toys
+Jute Bags / Sacking,IS 12154,ISI (Scheme-I),"Tensile strength, weave tests",Woven jute bags for packaging
+Baby Diapers,IS 17509,ISI (Scheme-I),"Absorbency, safety tests",Disposable hygiene product for infants
+Sanitary Napkins,IS 5405,ISI (Scheme-I),"Absorbency, hygiene tests",Feminine hygiene product
+School Bags,IS 17359,ISI (Scheme-I),"Weight, strap-strength tests",Bag for carrying school items
+Woven Sacks (PP/HDPE),IS 14887,ISI (Scheme-I),"Tensile, load tests",Polypropylene sacks for bulk packaging
+Urea (Fertilizer),IS 12896,ISI (Scheme-I),"Nitrogen content, moisture tests",Nitrogenous chemical fertilizer for agriculture
+Caustic Soda,IS 252,ISI (Scheme-I),"Purity, alkalinity tests",Industrial chemical used in manufacturing
+Household Insecticides,IS 15807,ISI (Scheme-I),"Efficacy, toxicity tests",Chemical formulation for pest control
+Bleaching Powder,IS 1050,ISI (Scheme-I),Available chlorine content tests,Chemical used for water disinfection
+Detergent Powder,IS 4955,ISI (Scheme-I),"Cleaning efficacy, foam tests",Household laundry cleaning agent
+Gold Jewellery,IS 1417,BIS Hallmarking,"Purity (fineness), assay tests",Certification of gold jewellery purity
+Silver Jewellery,IS 2112,BIS Hallmarking,"Purity, assay tests",Certification of silver jewellery purity
+Domestic Pressure Cooker,IS 2347,ISI (Scheme-I),"Pressure safety, gasket tests",Cooking vessel using pressure for fast cooking
+Stainless Steel Utensils,IS 8909,ISI (Scheme-I),Corrosion resistance tests,Kitchen utensils made of stainless steel
+Food-Grade Aluminium Foil,IS 15132,ISI (Scheme-I),"Thickness, purity tests",Wrapping foil for food packaging
+Water Purifier (RO type),IS 16240,ISI (Scheme-I),Filtration efficiency tests,Domestic water-purification appliance
+Vacuum Flask,IS 4358,ISI (Scheme-I),Thermal retention tests,Insulated container for hot/cold beverages
+Kitchen Gas Lighter,IS 15927,ISI (Scheme-I),"Ignition, safety tests",Handheld device for igniting gas stoves
+Sewing Machine,IS 1310,ISI (Scheme-I),"Stitch quality, mechanical tests",Household/industrial fabric-stitching machine
+Bicycle & Components,IS 10545,ISI (Scheme-I),"Structural, safety tests",Two-wheeled non-motorised vehicle
+Portable Fire Extinguisher,IS 2190,ISI (Scheme-I),"Discharge, pressure tests",Firefighting safety equipment
+Safes and Vaults,IS 3711,ISI (Scheme-I),"Burglary, fire-resistance tests",Security storage equipment for valuables
+Rubber / PVC Footwear,IS 15298,ISI (Scheme-I),"Slip resistance, durability tests",Footwear for general/industrial use
+Exercise Books / Notebooks,IS 1350,ISI (Scheme-I),"Paper quality, GSM tests",Paper notebooks for writing/education
+Steel Almirah (Furniture),IS 3312,ISI (Scheme-I),Structural strength tests,Steel storage cupboard/furniture
