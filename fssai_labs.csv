@@ -1,0 +1,21 @@
+Lab Name,City,State,Latitude,Longitude,Type
+FSSAI Headquarters,New Delhi,Delhi,28.6368,77.2395,Headquarters
+FSSAI Northern Regional Office,Ghaziabad,Uttar Pradesh,28.643,77.369,Regional Office
+FSSAI Western Regional Office,Mumbai,Maharashtra,19.063,72.848,Regional Office
+FSSAI Eastern Regional Office,Kolkata,West Bengal,22.576,88.433,Regional Office
+FSSAI Southern Regional Office,Chennai,Tamil Nadu,13.094,80.29,Regional Office
+FSSAI North Eastern Region Office,Guwahati,Assam,26.138,91.79,Regional Office
+FSSAI Ahmedabad Branch Office,Ahmedabad,Gujarat,23.033,72.558,Branch Office
+FSSAI Bhopal Branch Office,Bhopal,Madhya Pradesh,23.2599,77.4126,Branch Office
+FSSAI Chandigarh Branch Office,Chandigarh,Chandigarh,30.7333,76.7794,Branch Office
+FSSAI Bengaluru Branch Office,Bengaluru,Karnataka,12.9716,77.5946,Branch Office
+FSSAI Visakhapatnam Branch Office,Visakhapatnam,Andhra Pradesh,17.6868,83.2185,Branch Office
+FSSAI Hyderabad Branch Office,Hyderabad,Telangana,17.385,78.4867,Branch Office
+"National Food Laboratory (NFL), Ghaziabad",Ghaziabad,Uttar Pradesh,28.643,77.369,National Food Laboratory
+"Central Food Laboratory (CFL), Kolkata",Kolkata,West Bengal,22.5726,88.3639,National Food Laboratory
+"Central Food Laboratory (CFL), Pune",Pune,Maharashtra,18.5204,73.8567,Referral Laboratory
+"CSIR-CFTRI Referral Laboratory, Mysuru",Mysuru,Karnataka,12.3103,76.6634,Referral Laboratory
+"National Food Laboratory, Mumbai (JNPT)",Navi Mumbai,Maharashtra,18.95,72.95,National Food Laboratory
+"National Food Laboratory, Chennai",Chennai,Tamil Nadu,13.0827,80.2707,National Food Laboratory
+"FSSAI Laboratory Extension Centre, Sanauli",Sanauli (Maharajganj),Uttar Pradesh,27.4333,83.4167,Border Laboratory
+"FSSAI Laboratory Extension Centre, Raxaul",Raxaul,Bihar,26.9833,84.85,Border Laboratory

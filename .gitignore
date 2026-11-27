@@ -10,3 +10,8 @@ venv/
 # OS / editor junk
 .DS_Store
 .vscode/
+
+.env
+
+*.c
+*.exe

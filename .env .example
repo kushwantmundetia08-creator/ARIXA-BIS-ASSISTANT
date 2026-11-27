@@ -1,0 +1,5 @@
+# Copy this file to ".env" and fill in your real values.
+# Never commit the actual ".env" file — only this example is safe to share.
+
+GROQ_API_KEY=your_groq_api_key_here
+FLASK_SECRET_KEY=your_random_secret_here
